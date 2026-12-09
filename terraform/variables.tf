@@ -22,6 +22,18 @@ variable "dmarc_import_es_read_write_role_arn" {
   type        = string
 }
 
+variable "external_report_bucket_key_arn" {
+  description = "The ARN of the KMS key used to encrypt objects in the external report bucket."
+  nullable    = false
+  type        = string
+}
+
+variable "external_report_bucket_name" {
+  description = "The name of the external report storage bucket."
+  nullable    = false
+  type        = string
+}
+
 variable "findings_data_field_map" {
   description = "The key for the file storing field name mappings in JSON format."
   nullable    = false
