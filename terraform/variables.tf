@@ -22,6 +22,22 @@ variable "dmarc_import_es_read_write_role_arn" {
   type        = string
 }
 
+variable "external_report_bucket_key_arn" {
+  description = "The ARN of the KMS key used to encrypt objects in the external report bucket.  It should be in the format arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab."
+  nullable    = false
+  type        = string
+  validation {
+    condition     = can(regex("^arn:aws:kms:[a-z0-9-]+:[0-9]{12}:key/.+$", var.external_report_bucket_key_arn))
+    error_message = "The external_report_bucket_key_arn must be a valid AWS KMS key ARN (e.g., arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab)."
+  }
+}
+
+variable "external_report_bucket_name" {
+  description = "The name of the external report storage bucket."
+  nullable    = false
+  type        = string
+}
+
 variable "findings_data_field_map" {
   description = "The key for the file storing field name mappings in JSON format."
   nullable    = false

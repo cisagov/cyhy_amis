@@ -37,6 +37,12 @@ resource "aws_iam_role_policy_attachment" "dmarc_es_assume_read_write_role_polic
   policy_arn = aws_iam_policy.dmarc_es_assume_read_write_role_policy.arn
 }
 
+# Attach the external report-storage bucket write policy to this role as well
+resource "aws_iam_role_policy_attachment" "external_report_bucket_policy_attachment_bod_docker" {
+  role       = aws_iam_role.bod_docker_instance_role.id
+  policy_arn = aws_iam_policy.external_report_bucket_policy.arn
+}
+
 # IAM policy document that that allows the invocation of our Lambda
 # functions.  This will be applied to the role we are creating.
 data "aws_iam_policy_document" "lambda_bod_docker_doc" {

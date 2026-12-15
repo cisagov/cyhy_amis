@@ -29,3 +29,9 @@ resource "aws_iam_role_policy_attachment" "ses_assume_role_policy_attachment_cyh
   role       = aws_iam_role.cyhy_reporter_instance_role.id
   policy_arn = aws_iam_policy.ses_assume_role_policy.arn
 }
+
+# Attach the external report-storage bucket write policy to this role as well
+resource "aws_iam_role_policy_attachment" "external_report_bucket_policy_attachment_cyhy_reporter" {
+  role       = aws_iam_role.cyhy_reporter_instance_role.id
+  policy_arn = aws_iam_policy.external_report_bucket_policy.arn
+}
